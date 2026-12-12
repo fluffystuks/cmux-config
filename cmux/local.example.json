@@ -1,0 +1,8 @@
+{
+  "projectStyles": {
+    "example project": ["folder.fill", "#D9A75A"]
+  },
+  "extraGitDirs": [
+    "~/projects/example"
+  ]
+}

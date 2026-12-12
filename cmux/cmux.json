@@ -1,0 +1,230 @@
+{
+  "$schema": "https://raw.githubusercontent.com/manaflow-ai/cmux/main/web/data/cmux.schema.json",
+  "schemaVersion": 1,
+  "app": {
+    "appearance": "dark",
+    "workspaceInheritWorkingDirectory": false,
+    "equalizeSplitsOnCreate": true,
+    "commandPaletteSearchesAllSurfaces": false,
+    "confirmQuit": "dirty-only",
+    "sendAnonymousTelemetry": false
+  },
+  "computerUse": {
+    "enabled": false,
+    "showInMenuBar": false
+  },
+  "integrations": {
+    "codex": {
+      "hooksEnabled": true
+    },
+    "claudeCode": {
+      "hooksEnabled": false
+    },
+    "pi": {
+      "hooksEnabled": false
+    },
+    "amp": {
+      "hooksEnabled": false
+    },
+    "cursor": {
+      "hooksEnabled": false
+    },
+    "gemini": {
+      "hooksEnabled": false
+    },
+    "kiro": {
+      "hooksEnabled": false
+    },
+    "suppressSubagentNotifications": true
+  },
+  "sidebar": {
+    "watchGitStatus": false,
+    "showAgentActivity": false,
+    "showPullRequests": false,
+    "showPorts": false,
+    "showSSH": false,
+    "showLog": false,
+    "showProgress": false,
+    "showCloudDeviceIcons": false,
+    "activeTabIndicatorStyle": "leftRail",
+    "showAgentUsage": false
+  },
+  "sidebarAppearance": {
+    "matchTerminalBackground": true,
+    "tintOpacity": 0
+  },
+  "terminal": {
+    "copyOnSelect": true,
+    "confirmUnsafePaste": true,
+    "autoResumeAgentSessions": false,
+    "agentHibernation": {
+      "enabled": true,
+      "idleSeconds": 300,
+      "maxLiveTerminals": 3
+    },
+    "rendererRealization": {
+      "enabled": true,
+      "idleSeconds": 10,
+      "maxWarmRenderers": 1
+    }
+  },
+  "browser": {
+    "discardHiddenWebViews": true,
+    "hiddenWebViewDiscardMode": "timer",
+    "hiddenWebViewDiscardDelaySeconds": 60,
+    "hiddenWebViewMemoryBudgetMB": 256,
+    "showSearchSuggestions": false
+  },
+  "notifications": {
+    "showInMenuBar": false,
+    "unreadPaneRing": true,
+    "paneFlash": false,
+    "agentPermissionPrompt": true,
+    "agentTurnComplete": "whenIdle",
+    "paneFlashDoubleBlink": false,
+    "paneFlashThemeColor": false
+  },
+  "actions": {
+    "agy-new-tab": {
+      "type": "command",
+      "command": "agy",
+      "title": "Agy",
+      "subtitle": "Start Antigravity CLI in this workspace",
+      "target": "newTabInCurrentPane",
+      "palette": true
+    },
+    "codex-new-tab": {
+      "type": "agent",
+      "agent": "codex",
+      "title": "Codex",
+      "subtitle": "Start Codex in this workspace",
+      "target": "newTabInCurrentPane",
+      "palette": true
+    },
+    "open-example-project": {
+      "type": "workspaceCommand",
+      "title": "Example Project",
+      "commandName": "Example Project",
+      "icon": {
+        "type": "symbol",
+        "name": "folder"
+      },
+      "palette": true
+    },
+    "open-education": {
+      "type": "command",
+      "command": "python3 ~/.config/cmux/open-education.py",
+      "title": "Open Education",
+      "subtitle": "Open Education workspaces without duplicates",
+      "icon": {
+        "type": "symbol",
+        "name": "folder.badge.plus"
+      },
+      "palette": true
+    },
+    "refresh-limits": {
+      "type": "command",
+      "command": "python3 ~/.config/cmux/update-limits.py --force",
+      "title": "Refresh Limits",
+      "subtitle": "Update Codex & Agy sidebar limits now",
+      "icon": {
+        "type": "symbol",
+        "name": "arrow.clockwise"
+      },
+      "palette": true
+    },
+    "open-feed": {
+      "type": "command",
+      "command": "cmux feed tui",
+      "title": "Feed",
+      "subtitle": "Open Agent Notification Feed TUI",
+      "target": "newTabInCurrentPane",
+      "icon": {
+        "type": "symbol",
+        "name": "bell.badge"
+      },
+      "palette": true
+    }
+  },
+  "ui": {
+    "surfaceTabBar": {
+      "buttons": [
+        "cmux.newTerminal",
+        "cmux.newBrowser",
+        {
+          "action": "agy-new-tab",
+          "title": "Agy"
+        },
+        {
+          "action": "codex-new-tab",
+          "title": "Codex"
+        },
+        {
+          "action": "open-feed",
+          "title": "Feed"
+        }
+      ]
+    },
+    "newWorkspace": {
+      "contextMenu": [
+        {
+          "action": "open-education",
+          "title": "Open Education"
+        },
+        {
+          "type": "separator"
+        },
+        {
+          "action": "open-example-project",
+          "title": "Example Project"
+        },
+        {
+          "type": "separator"
+        },
+        {
+          "action": "agy-new-tab",
+          "title": "Agy"
+        },
+        {
+          "action": "codex-new-tab",
+          "title": "Codex"
+        },
+        {
+          "type": "separator"
+        },
+        {
+          "action": "cmux.newTerminal",
+          "title": "New Terminal"
+        },
+        {
+          "action": "cmux.newBrowser",
+          "title": "New Browser"
+        }
+      ]
+    }
+  },
+  "commands": [
+    {
+      "name": "Example Project",
+      "description": "Open Example Project workspace",
+      "keywords": [
+        "example",
+        "project"
+      ],
+      "workspace": {
+        "name": "Example Project",
+        "cwd": "~/projects/example",
+        "layout": {
+          "pane": {
+            "surfaces": [
+              {
+                "type": "terminal",
+                "name": "Shell"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

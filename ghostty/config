@@ -1,0 +1,51 @@
+# Theme: Golden Hour / Surf Shack (Warm California Minimal)
+background = #1E1A17
+foreground = #EFE6D8
+selection-background = #3D332B
+selection-foreground = #FAF3E8
+
+# ANSI Palette (Warm Espresso, Terracotta, Ochre, Sage & Pacific Seafoam)
+palette = 0=#2B2520
+palette = 1=#D96B5A
+palette = 2=#8AA874
+palette = 3=#D9A75A
+palette = 4=#6B9AA8
+palette = 5=#C78998
+palette = 6=#5FA8A0
+palette = 7=#D8CCB9
+palette = 8=#6E6256
+palette = 9=#E8826F
+palette = 10=#A3BF8C
+palette = 11=#E8BC74
+palette = 12=#84B3C2
+palette = 13=#D9A1AE
+palette = 14=#79C2B9
+palette = 15=#FAF3E8
+
+# Font
+font-family = JetBrainsMono Nerd Font
+font-size = 14
+font-thicken = true
+
+# Window & Airy Padding
+background-opacity = 1.0
+background-blur = false
+window-padding-x = 16
+window-padding-y = 14
+window-padding-balance = true
+window-inherit-working-directory = false
+
+# Scrollback & Cursor
+scrollback-limit = 10000
+cursor-style = bar
+cursor-style-blink = false
+cursor-color = #E08A64
+cursor-text = #1E1A17
+
+# Cursor Trail Shader (disabled for clean minimalism; uncomment to re-enable)
+# custom-shader = ~/.config/ghostty/shaders/cursor_smear.glsl
+# custom-shader-animation = true
+
+# Mouse & macOS (copy-on-select is configured in ~/.config/cmux/cmux.json)
+mouse-hide-while-typing = true
+macos-option-as-alt = left
