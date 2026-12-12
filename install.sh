@@ -41,6 +41,9 @@ chmod +x "$REPO_DIR/cmux/open-education.py" "$REPO_DIR/cmux/update-limits.py"
 
 if command -v python3 >/dev/null 2>&1; then
   python3 "$CMUX_TARGET/update-limits.py" --force || true
+  if [ "$(uname -s)" = Darwin ]; then
+    bash "$REPO_DIR/cmux/install-agent.sh"
+  fi
 fi
 
 echo "Done! Restart cmux to apply all changes."

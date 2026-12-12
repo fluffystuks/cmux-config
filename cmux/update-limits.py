@@ -10,6 +10,7 @@ Supports:
 
 from __future__ import annotations
 
+from concurrent.futures import ThreadPoolExecutor
 import datetime as dt
 import json
 import os
@@ -410,8 +411,13 @@ def update_once() -> None:
     now = int(time.time())
     cache = load_cache()
 
-    codex_live = read_codex_limits(now)
-    agy_gemini_live, agy_claude_live = read_agy_limits(now)
+    projects = load_projects()
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        codex_req = pool.submit(read_codex_limits, now)
+        agy_req = pool.submit(read_agy_limits, now)
+        git_info = read_git_info(projects)
+        codex_live = codex_req.result()
+        agy_gemini_live, agy_claude_live = agy_req.result()
 
     codex = make_fresh_group(codex_live, now) if codex_live else normalize_cached_group(cache.get("codex"), now)
     agy = make_fresh_group(agy_gemini_live, now) if agy_gemini_live else normalize_cached_group(cache.get("agy"), now)
@@ -432,8 +438,6 @@ def update_once() -> None:
     }
     save_cache(limits)
 
-    projects = load_projects()
-    git_info = read_git_info(projects)
     template = TEMPLATE_PATH.read_text(encoding="utf-8")
 
     rendered = (

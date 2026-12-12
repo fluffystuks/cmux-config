@@ -21,6 +21,7 @@ git clone https://github.com/fluffystuks/cmux-config.git && cd cmux-config && ./
 2. Создаст симлинки из репозитория в `~/.config/cmux/` и `~/.config/ghostty/`.
 3. Создаст локальный `~/.config/cmux/local.json` из шаблона (если его ещё нет).
 4. Сгенерирует начальный сайдбар `~/.config/cmux/sidebars/limits-workspaces.js`.
+5. На macOS установит агент launchd для обновления сайдбара при запуске cmux и каждые 15 минут. Когда cmux закрыт, скрипт завершится без запроса лимитов.
 
 ## Локальная настройка (без попадания в Git)
 
