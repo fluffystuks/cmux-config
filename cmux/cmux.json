@@ -69,6 +69,8 @@
     }
   },
   "browser": {
+    "openTerminalLinksInCmuxBrowser": false,
+    "interceptTerminalOpenCommandInCmuxBrowser": false,
     "discardHiddenWebViews": true,
     "hiddenWebViewDiscardMode": "timer",
     "hiddenWebViewDiscardDelaySeconds": 60,
@@ -98,6 +100,14 @@
       "agent": "codex",
       "title": "Codex",
       "subtitle": "Start Codex in this workspace",
+      "target": "newTabInCurrentPane",
+      "palette": true
+    },
+    "codex-work-new-tab": {
+      "type": "command",
+      "command": "mkdir -p -m 700 ~/.codex-work && CODEX_HOME=~/.codex-work codex",
+      "title": "Codex — рабочий",
+      "subtitle": "Запустить Codex с рабочим аккаунтом",
       "target": "newTabInCurrentPane",
       "palette": true
     },

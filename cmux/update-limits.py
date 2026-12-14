@@ -156,12 +156,15 @@ def make_fresh_group(group: dict, now: int) -> dict:
     }
 
 
-def read_codex_limits(now: int) -> dict | None:
+def read_codex_limits(now: int, profile: pathlib.Path) -> dict | None:
+    if not profile.is_dir():
+        return None
     codex_cmd = str(CODEX_BIN) if CODEX_BIN.exists() else "codex"
     proc = None
     try:
         proc = subprocess.Popen(
             [codex_cmd, "app-server"],
+            env=dict(os.environ, CODEX_HOME=str(profile)),
             stdin=subprocess.PIPE,
             stdout=subprocess.PIPE,
             stderr=subprocess.DEVNULL,
@@ -412,14 +415,20 @@ def update_once() -> None:
     cache = load_cache()
 
     projects = load_projects()
-    with ThreadPoolExecutor(max_workers=2) as pool:
-        codex_req = pool.submit(read_codex_limits, now)
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        work_req = pool.submit(read_codex_limits, now, HOME / ".codex-work")
+        personal_req = pool.submit(read_codex_limits, now, HOME / ".codex")
         agy_req = pool.submit(read_agy_limits, now)
         git_info = read_git_info(projects)
-        codex_live = codex_req.result()
+        work_live = work_req.result()
+        personal_live = personal_req.result()
         agy_gemini_live, agy_claude_live = agy_req.result()
 
-    codex = make_fresh_group(codex_live, now) if codex_live else normalize_cached_group(cache.get("codex"), now)
+    work = make_fresh_group(work_live, now) if work_live else normalize_cached_group(cache.get("codexWork"), now)
+    personal = (
+        make_fresh_group(personal_live, now) if personal_live
+        else normalize_cached_group(cache.get("codexPersonal"), now)
+    )
     agy = make_fresh_group(agy_gemini_live, now) if agy_gemini_live else normalize_cached_group(cache.get("agy"), now)
     agy_claude = (
         make_fresh_group(agy_claude_live, now)
@@ -427,12 +436,13 @@ def update_once() -> None:
         else normalize_cached_group(cache.get("agyClaude"), now)
     )
 
-    any_fresh = bool(codex_live or agy_gemini_live or agy_claude_live)
+    any_fresh = bool(work_live or personal_live or agy_gemini_live or agy_claude_live)
     updated_label = fmt_hhmm(now) if any_fresh else (cache.get("updatedLabel") or "")
 
     limits = {
         "updatedLabel": updated_label,
-        "codex": codex,
+        "codexWork": work,
+        "codexPersonal": personal,
         "agy": agy,
         "agyClaude": agy_claude,
     }

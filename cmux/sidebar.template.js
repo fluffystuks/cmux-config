@@ -158,11 +158,11 @@ function limitRow(label, bucket) {
 }
 
 function limitsCard() {
-  const allStale = Boolean(LIMITS.codex?.stale && LIMITS.agy?.stale && LIMITS.agyClaude?.stale);
+  const [isPersonal, setPersonal] = signal(false);
+  const allStale = Boolean(LIMITS.codexWork?.stale && LIMITS.codexPersonal?.stale && LIMITS.agy?.stale && LIMITS.agyClaude?.stale);
   const headerUpdated = LIMITS.updatedLabel
     ? `${allStale ? "кэш" : "обн."} ${LIMITS.updatedLabel}`
     : "";
-  const codexStale = staleLabel(LIMITS.codex);
   const agyStale = staleLabel(LIMITS.agy) || staleLabel(LIMITS.agyClaude);
 
   return VStack({ alignment: "leading", spacing: 0 }, [
@@ -178,21 +178,32 @@ function limitsCard() {
           .lineLimit(1)
           .fixedSize("horizontal"),
       ]),
-      VStack({ alignment: "leading", spacing: 4 }, [
-        HStack({ spacing: 5 }, [
-          Image("camera.aperture").font(10.5).color("#62A39A").fixedSize("horizontal"),
-          Text("codex").font(11).bold().color("#EFE5D6").lineLimit(1).fixedSize("horizontal"),
-          Spacer(),
-          Text(codexStale)
-            .font(8.5)
-            .monospaced()
-            .color("#D4A55A")
-            .lineLimit(1)
-            .fixedSize("horizontal"),
-        ]),
-        limitRow("5ч ", LIMITS.codex?.h5),
-        limitRow("нед", LIMITS.codex?.weekly),
-      ]),
+      ForEach({ items: () => [isPersonal() ? "personal" : "work"] }, (_, key) => {
+        const personal = key === "personal";
+        const account = personal ? LIMITS.codexPersonal : LIMITS.codexWork;
+        return VStack({ alignment: "leading", spacing: 4 }, [
+          HStack({ spacing: 5 }, [
+            Image("camera.aperture").font(10.5).color("#62A39A").fixedSize("horizontal"),
+            Text(personal ? "codex - личный" : "codex - рабочий").font(11).bold().color("#EFE5D6").lineLimit(1).fixedSize("horizontal"),
+            Spacer(),
+            Text(staleLabel(account))
+              .font(8.5)
+              .monospaced()
+              .color("#D4A55A")
+              .lineLimit(1)
+              .fixedSize("horizontal"),
+            Image(personal ? "chevron.left" : "chevron.right")
+              .font(11).bold().color("#D4A55A")
+              .paddingHorizontal(7).paddingVertical(3)
+              .hoverBackground("#54402F").cornerRadius(4)
+              .help(personal ? "Показать рабочий аккаунт" : "Показать личный аккаунт")
+              .cursor("pointer")
+              .onTap(() => setPersonal(!personal)),
+          ]),
+          limitRow("5ч ", account?.h5),
+          limitRow("нед", account?.weekly),
+        ]);
+      }),
       woodBevel("#3E3126", 1),
       VStack({ alignment: "leading", spacing: 4 }, [
         HStack({ spacing: 5 }, [
