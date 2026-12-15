@@ -26,7 +26,7 @@ REFRESH_INTERVAL_SECONDS = 900  # 15 minutes while cmux is open
 LIVENESS_CHECK_SECONDS = 15     # quick PID check interval while sleeping in --daemon mode
 
 HOME = pathlib.Path.home()
-CMUX_DIR = HOME / ".config" / "cmux"
+CMUX_DIR = pathlib.Path(os.environ.get("XDG_CONFIG_HOME") or HOME / ".config").absolute() / "cmux"
 CMUX_CONFIG_PATH = CMUX_DIR / "cmux.json"
 TEMPLATE_PATH = CMUX_DIR / "sidebar.template.js"
 SIDEBAR_PATH = CMUX_DIR / "sidebars" / "limits-workspaces.js"
@@ -460,6 +460,7 @@ def update_once() -> None:
     rendered = (
         template
         .replace("__HOME_DIR__", json.dumps(str(HOME), ensure_ascii=False))
+        .replace("__REFRESH_LIMITS_URL__", json.dumps((CMUX_DIR / "Refresh Limits.app").as_uri()))
         .replace("__PROJECTS_JSON__", json.dumps(projects, ensure_ascii=False))
         .replace("__LIMITS_JSON__", json.dumps(limits, ensure_ascii=False))
         .replace("__GIT_INFO_JSON__", json.dumps(git_info, ensure_ascii=False))

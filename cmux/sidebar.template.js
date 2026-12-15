@@ -188,12 +188,7 @@ function limitsCard() {
           .hoverBackground("#54402F").cornerRadius(4)
           .help("Обновить лимиты")
           .cursor("pointer")
-          .onTap(() => cmux("workspace.create", {
-            cwd: HOME_DIR,
-            focus: 0,
-            title: "Обновление лимитов",
-            initial_input: '/bin/launchctl kickstart "gui/$(id -u)/com.user.cmux-limits"; cmux workspace close --force --workspace "${CMUX_WORKSPACE_ID:?}"\r',
-          })),
+          .onTap(() => openURL(__REFRESH_LIMITS_URL__)),
       ]),
       ForEach({ items: () => [String(profileIndex())] }, (_, key) => {
         const { label, account } = profiles[Number(key)];

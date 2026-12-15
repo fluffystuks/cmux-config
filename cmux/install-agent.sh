@@ -5,7 +5,16 @@ label=com.user.cmux-limits
 agent="$HOME/Library/LaunchAgents/$label.plist"
 domain="gui/$(id -u)"
 script="${XDG_CONFIG_HOME:-$HOME/.config}/cmux/update-limits.py"
+launcher="$(dirname "$script")/Refresh Limits.app"
 mkdir -p "$(dirname "$agent")"
+
+# The custom sidebar can open a local app without creating a terminal.
+/usr/bin/osacompile -o "$launcher" <<'APPLESCRIPT'
+do shell script "/bin/launchctl kickstart gui/$(/usr/bin/id -u)/com.user.cmux-limits"
+APPLESCRIPT
+/usr/bin/plutil -replace LSUIElement -bool YES "$launcher/Contents/Info.plist"
+/usr/bin/codesign --force --sign - "$launcher"
+
 if [ -f "$agent" ]; then
   cp "$agent" "$agent.bak.$(date +%Y%m%d%H%M%S)"
 fi
@@ -21,6 +30,7 @@ sentinel = pathlib.Path.home() / ".local/state/cmux/lifecycle/com.cmuxterm.app/r
 config = {
     "Label": label,
     "ProgramArguments": [shutil.which("python3"), script, "--once"],
+    "EnvironmentVariables": {"XDG_CONFIG_HOME": str(pathlib.Path(script).parent.parent)},
     "WatchPaths": [str(sentinel)],
     "StartInterval": 900,
     "ProcessType": "Background",
