@@ -415,16 +415,22 @@ def update_once() -> None:
     cache = load_cache()
 
     projects = load_projects()
-    with ThreadPoolExecutor(max_workers=3) as pool:
+    with ThreadPoolExecutor(max_workers=4) as pool:
         work_req = pool.submit(read_codex_limits, now, HOME / ".codex-work")
+        work2_req = pool.submit(read_codex_limits, now, HOME / ".codex-work2")
         personal_req = pool.submit(read_codex_limits, now, HOME / ".codex")
         agy_req = pool.submit(read_agy_limits, now)
         git_info = read_git_info(projects)
         work_live = work_req.result()
+        work2_live = work2_req.result()
         personal_live = personal_req.result()
         agy_gemini_live, agy_claude_live = agy_req.result()
 
     work = make_fresh_group(work_live, now) if work_live else normalize_cached_group(cache.get("codexWork"), now)
+    work2 = (
+        make_fresh_group(work2_live, now) if work2_live
+        else normalize_cached_group(cache.get("codexWork2"), now)
+    )
     personal = (
         make_fresh_group(personal_live, now) if personal_live
         else normalize_cached_group(cache.get("codexPersonal"), now)
@@ -436,12 +442,13 @@ def update_once() -> None:
         else normalize_cached_group(cache.get("agyClaude"), now)
     )
 
-    any_fresh = bool(work_live or personal_live or agy_gemini_live or agy_claude_live)
+    any_fresh = bool(work_live or work2_live or personal_live or agy_gemini_live or agy_claude_live)
     updated_label = fmt_hhmm(now) if any_fresh else (cache.get("updatedLabel") or "")
 
     limits = {
         "updatedLabel": updated_label,
         "codexWork": work,
+        "codexWork2": work2,
         "codexPersonal": personal,
         "agy": agy,
         "agyClaude": agy_claude,

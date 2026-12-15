@@ -98,7 +98,7 @@
     "codex-new-tab": {
       "type": "agent",
       "agent": "codex",
-      "title": "Codex",
+      "title": "codex h",
       "subtitle": "Start Codex in this workspace",
       "target": "newTabInCurrentPane",
       "palette": true
@@ -106,8 +106,16 @@
     "codex-work-new-tab": {
       "type": "command",
       "command": "mkdir -p -m 700 ~/.codex-work && CODEX_HOME=~/.codex-work codex",
-      "title": "Codex — рабочий",
-      "subtitle": "Запустить Codex с рабочим аккаунтом",
+      "title": "codex w1",
+      "subtitle": "Запустить Codex с первым рабочим аккаунтом",
+      "target": "newTabInCurrentPane",
+      "palette": true
+    },
+    "codex-work2-new-tab": {
+      "type": "command",
+      "command": "mkdir -p -m 700 ~/.codex-work2 && CODEX_HOME=~/.codex-work2 codex",
+      "title": "codex w2",
+      "subtitle": "Запустить Codex со вторым рабочим аккаунтом",
       "target": "newTabInCurrentPane",
       "palette": true
     },
@@ -167,7 +175,15 @@
         },
         {
           "action": "codex-new-tab",
-          "title": "Codex"
+          "title": "codex h"
+        },
+        {
+          "action": "codex-work-new-tab",
+          "title": "codex w1"
+        },
+        {
+          "action": "codex-work2-new-tab",
+          "title": "codex w2"
         },
         {
           "action": "open-feed",
@@ -197,7 +213,15 @@
         },
         {
           "action": "codex-new-tab",
-          "title": "Codex"
+          "title": "codex h"
+        },
+        {
+          "action": "codex-work-new-tab",
+          "title": "codex w1"
+        },
+        {
+          "action": "codex-work2-new-tab",
+          "title": "codex w2"
         },
         {
           "type": "separator"

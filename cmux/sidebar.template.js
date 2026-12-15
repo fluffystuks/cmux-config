@@ -158,8 +158,13 @@ function limitRow(label, bucket) {
 }
 
 function limitsCard() {
-  const [isPersonal, setPersonal] = signal(false);
-  const allStale = Boolean(LIMITS.codexWork?.stale && LIMITS.codexPersonal?.stale && LIMITS.agy?.stale && LIMITS.agyClaude?.stale);
+  const profiles = [
+    { label: "codex w1", account: LIMITS.codexWork },
+    { label: "codex w2", account: LIMITS.codexWork2 },
+    { label: "codex h", account: LIMITS.codexPersonal },
+  ];
+  const [profileIndex, setProfileIndex] = signal(0);
+  const allStale = Boolean(profiles.every(({ account }) => account?.stale ?? true) && LIMITS.agy?.stale && LIMITS.agyClaude?.stale);
   const headerUpdated = LIMITS.updatedLabel
     ? `${allStale ? "кэш" : "обн."} ${LIMITS.updatedLabel}`
     : "";
@@ -178,13 +183,13 @@ function limitsCard() {
           .lineLimit(1)
           .fixedSize("horizontal"),
       ]),
-      ForEach({ items: () => [isPersonal() ? "personal" : "work"] }, (_, key) => {
-        const personal = key === "personal";
-        const account = personal ? LIMITS.codexPersonal : LIMITS.codexWork;
+      ForEach({ items: () => [String(profileIndex())] }, (_, key) => {
+        const { label, account } = profiles[Number(key)];
+        const nextIndex = (Number(key) + 1) % profiles.length;
         return VStack({ alignment: "leading", spacing: 4 }, [
           HStack({ spacing: 5 }, [
             Image("camera.aperture").font(10.5).color("#62A39A").fixedSize("horizontal"),
-            Text(personal ? "codex - личный" : "codex - рабочий").font(11).bold().color("#EFE5D6").lineLimit(1).fixedSize("horizontal"),
+            Text(label).font(11).bold().color("#EFE5D6").lineLimit(1).fixedSize("horizontal"),
             Spacer(),
             Text(staleLabel(account))
               .font(8.5)
@@ -192,13 +197,13 @@ function limitsCard() {
               .color("#D4A55A")
               .lineLimit(1)
               .fixedSize("horizontal"),
-            Image(personal ? "chevron.left" : "chevron.right")
+            Image("chevron.right")
               .font(11).bold().color("#D4A55A")
               .paddingHorizontal(7).paddingVertical(3)
               .hoverBackground("#54402F").cornerRadius(4)
-              .help(personal ? "Показать рабочий аккаунт" : "Показать личный аккаунт")
+              .help(`Показать ${profiles[nextIndex].label}`)
               .cursor("pointer")
-              .onTap(() => setPersonal(!personal)),
+              .onTap(() => setProfileIndex(nextIndex)),
           ]),
           limitRow("5ч ", account?.h5),
           limitRow("нед", account?.weekly),
