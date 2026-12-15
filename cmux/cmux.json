@@ -188,10 +188,6 @@
         {
           "action": "open-feed",
           "title": "Feed"
-        },
-        {
-          "action": "refresh-limits",
-          "title": "Обновить лимиты"
         }
       ]
     },
