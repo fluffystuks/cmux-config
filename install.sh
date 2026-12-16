@@ -46,4 +46,8 @@ if command -v python3 >/dev/null 2>&1; then
   fi
 fi
 
-echo "Done! Restart cmux to apply all changes."
+if command -v cmux >/dev/null 2>&1 && cmux reload-config >/dev/null 2>&1; then
+  echo "Done! cmux configuration reloaded."
+else
+  echo "Done! Open or restart cmux to apply the configuration."
+fi

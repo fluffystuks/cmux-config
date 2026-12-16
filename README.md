@@ -12,6 +12,8 @@
 
 ## Установка (1 команда)
 
+### macOS
+
 ```bash
 git clone https://github.com/fluffystuks/cmux-config.git && cd cmux-config && ./install.sh
 ```
@@ -22,8 +24,21 @@ git clone https://github.com/fluffystuks/cmux-config.git && cd cmux-config && ./
 3. Создаст локальный `~/.config/cmux/local.json` из шаблона (если его ещё нет).
 4. Сгенерирует начальный сайдбар `~/.config/cmux/sidebars/limits-workspaces.js`.
 5. На macOS установит агент launchd для обновления сайдбара при запуске cmux и каждые 15 минут. Когда cmux закрыт, скрипт завершится без запроса лимитов.
+6. Применит настройки, если запущенный cmux доступен через CLI.
 
 Кнопка со стрелкой ↻ в правом верхнем углу карточки «лимиты» запускает этот агент в фоне через приложение «Refresh Limits», которое устанавливает `./install.sh`.
+
+### Windows
+
+Выполните в командной строке (CMD):
+
+```bat
+git clone https://github.com/fluffystuks/cmux-config.git && cd cmux-config && install.cmd
+```
+
+В существующем клоне достаточно `install.cmd`. Скрипт копирует палитру Golden Hour в пользовательский каталог фрагментов Windows Terminal. После установки откройте Windows Terminal заново и выберите **Golden Hour** в параметрах оформления своего профиля. Права администратора и сборка для установки темы не нужны.
+
+Приложение cmux и его сайдбар доступны на macOS. На Windows этот репозиторий устанавливает цветовую схему для Windows Terminal.
 
 ## Локальная настройка (без попадания в Git)
 
